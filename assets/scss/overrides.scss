@@ -51,6 +51,25 @@
         }
     }
 }
+// When the form starts with a full-width text field (usually the title), the selector shares the row of its label
+// instead of taking a row of its own. Other fields may have controls or other fields there, so they stay below it.
+@media (min-width: 1100px) {
+    .translatable-selector-field:has(+ .form-group.span-full.text-field > label),
+    .translatable-selector-field:has(+ .form-group.span-full > label + .field-multilingual-text) {
+        height: 0;
+        padding-bottom: 0;
+        z-index: 21; // above the field's label
+
+        .translatable-selector {
+            margin-top: -7px;
+            padding-right: 0; // flush with the right edge of the text input
+        }
+
+        + .form-group {
+            padding-top: 8px;
+        }
+    }
+}
 .field-multilingual .ml-btn {
     max-height: none !important;
 }

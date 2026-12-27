@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The language selector of translatable backend forms shares the row of the first field's label when the form starts
+  with a full-width text field (e.g. the title), instead of taking a row of its own (windows from 1100px wide).
+
 ## [2.5.0] - 2026-11-24
 
 ### Added
