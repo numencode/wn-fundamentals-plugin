@@ -1,15 +1,23 @@
 <?php
 /*
- * Language selector for backend forms with translatable fields (added by TranslateIntegration).
- * Switches all multilingual fields of the form at once and copies all translations from another language.
+ * Bar at the top of backend forms (added by FormBar): the controller's own actions and the language selector, which
+ * switches all multilingual fields of the form at once and copies all translations from another language.
  */
-$locales = \Winter\Translate\Models\Locale::listEnabled();
-$defaultLocale = \Winter\Translate\Models\Locale::getDefault();
+$actions = (string) $field->getConfig('actions');
+$hasSelector = (bool) $field->getConfig('languageSelector');
+$locales = $hasSelector ? \Winter\Translate\Models\Locale::listEnabled() : [];
+$defaultLocale = $hasSelector ? \Winter\Translate\Models\Locale::getDefault() : null;
 ?>
 <div
     class="translatable-selector"
+    <?php if ($hasSelector): ?>
     data-control="numencode-translate-selector"
-    data-copy-confirm="<?= e(trans('numencode.fundamentals::lang.translate.copy_confirm')) ?>">
+    data-copy-confirm="<?= e(trans('numencode.fundamentals::lang.translate.copy_confirm')) ?>"
+    <?php endif ?>>
+    <?php if ($actions !== ''): ?>
+    <div class="form-group-sm form-bar-actions"><?= $actions ?></div>
+    <?php endif ?>
+    <?php if ($hasSelector): ?>
     <label class="translatable-label" for="<?= e($this->getId('ncLangSelect')) ?>">
         <?= e(trans('numencode.fundamentals::lang.translate.language')) ?>
     </label>
@@ -30,4 +38,5 @@ $defaultLocale = \Winter\Translate\Models\Locale::getDefault();
             <?php endforeach ?>
         </select>
     </div>
+    <?php endif ?>
 </div>

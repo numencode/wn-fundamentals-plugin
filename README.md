@@ -157,6 +157,22 @@ fields:
 
 - The related records are saved after the parent, in a database transaction.
 
+## Form bar actions
+
+A backend controller can show its own buttons at the top of a form, next to the language selector (or on their own,
+without Winter.Translate). Add a `formBarActions()` method that returns their HTML, or an empty string for a form without
+actions:
+
+```php
+public function formBarActions(\Backend\Widgets\Form $form): string
+{
+    return $form->getContext() === 'update' ? $this->makePartial('form_bar_actions') : '';
+}
+```
+
+The bar isn't added to previews and nested forms. When the form starts with a full-width text field, the bar shares the
+row of its label.
+
 ## Winter.Translate integration
 
 When [Winter.Translate](https://github.com/wintercms/wn-translate-plugin) is installed:

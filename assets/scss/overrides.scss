@@ -25,6 +25,25 @@
         position: relative;
         top: 7px;
     }
+    // The controller's buttons (FormBar), as light and as high as the dropdowns next to them
+    .form-bar-actions {
+        top: 1px;
+
+        .btn {
+            height: 30px;
+            margin: 0;
+            border: 1px solid var(--wn-border, #d1d6d9);
+            background: var(--wn-surface-raised, #fff);
+            box-shadow: none;
+            color: var(--wn-text-strong, #2a3e51);
+            text-shadow: none;
+
+            &:hover,
+            &:focus {
+                border-color: var(--wn-text-muted, #95a5a6);
+            }
+        }
+    }
     .check-group, >label {
         position: relative;
         top: 3px;
@@ -51,7 +70,7 @@
         }
     }
 }
-// When the form starts with a full-width text field (usually the title), the selector shares the row of its label
+// When the form starts with a full-width text field (usually the title), the form bar shares the row of its label
 // instead of taking a row of its own. Other fields may have controls or other fields there, so they stay below it.
 @media (min-width: 1100px) {
     .translatable-selector-field:has(+ .form-group.span-full.text-field > label),

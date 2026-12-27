@@ -20,7 +20,7 @@ use Winter\Translate\Models\Locale;
  *
  * - Translatable fields inside relationrepeater items become multilingual (Translate itself skips
  *   nested forms).
- * - Backend forms with translatable fields get a language selector at the top, which switches all
+ * - Backend forms with translatable fields get a language selector at the top (FormBar), which switches all
  *   fields of the form at once and can copy all translations from another language.
  * - With Winter.Pages: saving a page, menu, content, snippet or CMS template clears the Pages caches of every
  *   enabled locale, not only the backend's (config translate.pages_cache_all_locales).
@@ -31,7 +31,7 @@ class TranslateIntegration
 {
     public const TRANSLATABLE_BEHAVIOR = 'Winter.Translate.Behaviors.TranslatableModel';
 
-    public const SELECTOR_FIELD = '_numencode_translate_selector';
+    public const SELECTOR_FIELD = FormBar::FIELD;
 
     public function init(): void
     {
@@ -45,12 +45,6 @@ class TranslateIntegration
                 $this->registerItemTranslation($form);
             }
         }, -2);
-
-        if (BackendOverride::enabled('assets')) {
-            Event::listen('backend.form.extendFieldsBefore', function (Form $form) {
-                $this->addLanguageSelector($form);
-            });
-        }
 
         // The same events on which Winter.Pages clears its caches (for the current locale only). The config switch is
         // read when the event fires, so it can be changed after the plugin booted.
@@ -142,33 +136,20 @@ class TranslateIntegration
     }
 
     /**
-     * Adds the language selector to top-level forms that contain translatable fields.
+     * Whether the form of a model gets the language selector (rendered in the form bar, see FormBar).
      */
-    protected function addLanguageSelector(Form $form): void
+    public static function needsLanguageSelector(Model $model): bool
     {
-        if ($form->isNested || $form->getContext() === 'preview' || !$form->model instanceof Model) {
-            return;
-        }
-
-        if (count(Locale::listEnabled()) < 2 || !$this->hasTranslatableFields($form->model)) {
-            return;
-        }
-
-        // Prepended to the field definitions, so it is the first field of the form
-        $form->fields = [
-            self::SELECTOR_FIELD => [
-                'type'     => 'partial',
-                'path'     => '$/numencode/fundamentals/partials/_translate_selector.htm',
-                'span'     => 'full',
-                'cssClass' => 'translatable-selector-field',
-            ],
-        ] + (array) $form->fields;
+        return plugin_exists('Winter.Translate')
+            && BackendOverride::enabled('assets')
+            && count(Locale::listEnabled()) >= 2
+            && static::hasTranslatableFields($model);
     }
 
     /**
      * Checks whether the model, or a related model edited with relationrepeater, is translatable.
      */
-    protected function hasTranslatableFields(Model $model): bool
+    protected static function hasTranslatableFields(Model $model): bool
     {
         if ($model->isClassExtendedWith(self::TRANSLATABLE_BEHAVIOR)) {
             return true;

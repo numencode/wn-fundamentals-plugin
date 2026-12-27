@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Controllers can add their own actions (e.g. a "Duplicate" button) to the bar at the top of a backend form, next to the
+  language selector, with a `formBarActions(Form $form): string` method that returns their HTML.
+
 ### Changed
 
 - The language selector of translatable backend forms shares the row of the first field's label when the form starts

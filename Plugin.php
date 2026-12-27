@@ -7,6 +7,7 @@ namespace NumenCode\Fundamentals;
 use Detection\MobileDetect;
 use NumenCode\Fundamentals\Bootstrap\BackendOverride;
 use NumenCode\Fundamentals\Bootstrap\ConfigOverride;
+use NumenCode\Fundamentals\Bootstrap\FormBar;
 use NumenCode\Fundamentals\Bootstrap\TranslateIntegration;
 use NumenCode\Fundamentals\Extensions\TwigExtension;
 use NumenCode\Fundamentals\FormWidgets\RelationRepeater;
@@ -38,6 +39,7 @@ class Plugin extends PluginBase
         (new ConfigOverride())->init();
         (new BackendOverride())->init();
         (new TranslateIntegration())->init();
+        (new FormBar())->init();
     }
 
     public function registerMarkupTags(): array

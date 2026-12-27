@@ -72,7 +72,7 @@
     }
 
     /*
-     * Language selector for forms with translatable fields (partials/_translate_selector.htm).
+     * Language selector for forms with translatable fields (partials/_form_bar.htm).
      * Uses Winter.Translate's multilingual control API, so every field type updates correctly.
      */
     function initTranslatableSelector()
