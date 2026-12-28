@@ -62,12 +62,16 @@ jobs:
               working-directory: winter
               run: composer require winter/wn-pages-plugin winter/wn-translate-plugin --no-update --no-interaction
 
-            # Composer blocks installers < 2.4 (GHSA-cq4x-wmwc-7frq), but Winter 1.2 requires ~1.11.
-            - name: Allow composer/installers 1.x in the project
+            # Composer refuses versions with security advisories, but Winter 1.2 (Laravel 9) can't use the fixed ones.
+            # Winter's own composer.json already ignores laravel/framework. Only affects this temporary project.
+            - name: Allow the package versions required by Winter 1.2
               working-directory: winter
-              run: >-
-                  composer config --json --merge policy.advisories.ignore
-                  '{"composer/installers": {"on-audit": false, "reason": "Winter CMS 1.2 requires composer/installers ~1.11"}}'
+              run: |
+                  composer config --json --merge policy.advisories.ignore '{
+                      "composer/installers": {"on-audit": false, "reason": "Winter CMS 1.2 requires ~1.11"},
+                      "laravel/serializable-closure": {"on-audit": false, "reason": "Laravel 9 requires ^1.2"},
+                      "nesbot/carbon": {"on-audit": false, "reason": "Winter CMS 1.2 requires ^2.0"}
+                  }'
 
             - name: Install Composer dependencies
               working-directory: winter
