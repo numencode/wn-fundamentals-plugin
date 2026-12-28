@@ -62,6 +62,13 @@ jobs:
               working-directory: winter
               run: composer require winter/wn-pages-plugin winter/wn-translate-plugin --no-update --no-interaction
 
+            # Composer blocks installers < 2.4 (GHSA-cq4x-wmwc-7frq), but Winter 1.2 requires ~1.11.
+            - name: Allow composer/installers 1.x in the project
+              working-directory: winter
+              run: >-
+                  composer config --json --merge policy.advisories.ignore
+                  '{"composer/installers": {"on-audit": false, "reason": "Winter CMS 1.2 requires composer/installers ~1.11"}}'
+
             - name: Install Composer dependencies
               working-directory: winter
               run: composer update --no-interaction --no-progress --prefer-dist
