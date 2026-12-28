@@ -77,7 +77,7 @@ jobs:
             # winter:version downloads Winter's build list, which randomly fails when several jobs run at once.
             - name: Skip Winter's build detection after the installation
               working-directory: winter
-              run: composer config --json scripts.post-update-cmd '["@php artisan package:discover"]'
+              run: composer config scripts.post-update-cmd '@php artisan package:discover'
 
             - name: Install Composer dependencies
               working-directory: winter
