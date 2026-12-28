@@ -58,9 +58,10 @@ jobs:
               run: composer remove winter/storm --no-update --no-interaction
 
             # Winter.Pages and Winter.Translate are optional for the plugin; installed so the integration tests can run.
+            # Winter develop needs composer/installers 2.4, which only the unreleased Winter.Pages (dev-main) supports.
             - name: Add Winter.Pages and Winter.Translate to the project
               working-directory: winter
-              run: composer require winter/wn-pages-plugin winter/wn-translate-plugin --no-update --no-interaction
+              run: composer require "winter/wn-pages-plugin${{ matrix.winter == 'dev-develop' && ':dev-main' || '' }}" winter/wn-translate-plugin --no-update --no-interaction
 
             # Composer refuses versions with security advisories, but Winter 1.2 (Laravel 9) can't use the fixed ones.
             # Winter's own composer.json already ignores laravel/framework. Only affects this temporary project.
